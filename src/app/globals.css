@@ -13,7 +13,7 @@
   
   /* Hide standard cursor on desktop when custom cursor is active */
   @media (pointer: fine) {
-    body, button, a, input, select, textarea, [role="button"], .pixel-btn, .cursor-pointer {
+    html, body, body * {
       cursor: none !important;
     }
   }
@@ -374,4 +374,48 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #06d6a0;
+}
+
+/* Custom Cursor Click Impact Sparks */
+@keyframes sparkBurstTL {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-14px, -14px) scale(0.4); opacity: 0; }
+}
+@keyframes sparkBurstTR {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(14px, -14px) scale(0.4); opacity: 0; }
+}
+@keyframes sparkBurstBL {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-14px, 14px) scale(0.4); opacity: 0; }
+}
+@keyframes sparkBurstBR {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(14px, 14px) scale(0.4); opacity: 0; }
+}
+
+.cursor-spark-tl,
+.cursor-spark-tr,
+.cursor-spark-bl,
+.cursor-spark-br {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: #ffd166;
+  box-shadow: 0 0 6px #ef476f;
+  pointer-events: none;
+}
+
+.cursor-spark-tl { animation: sparkBurstTL 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.cursor-spark-tr { animation: sparkBurstTR 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.cursor-spark-bl { animation: sparkBurstBL 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.cursor-spark-br { animation: sparkBurstBR 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Unlockable Shop Theme Skins */
+[data-theme="gameboy"] {
+  filter: sepia(0.48) hue-rotate(42deg) saturate(1.55) contrast(1.06);
+}
+
+[data-theme="synthwave"] {
+  filter: hue-rotate(-24deg) saturate(1.25) contrast(1.05);
 }

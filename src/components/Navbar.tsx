@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useGame } from "@/context/GameContext";
-import { Volume2, VolumeX, Flame, Coins, Heart, Compass, Home, User, Sparkles, GitPullRequest, Terminal } from "lucide-react";
+import { Volume2, VolumeX, Flame, Coins, Heart, Compass, Home, User, GitPullRequest, Terminal, Zap, Shield } from "lucide-react";
 import { TriquetraIcon } from "@/components/TriquetraIcon";
 
 export const Navbar: React.FC = () => {
@@ -15,6 +15,8 @@ export const Navbar: React.FC = () => {
     coins,
     streak,
     hearts,
+    doubleXpCount,
+    hasStreakShield,
     refillHearts,
     isMuted,
     toggleMute,
@@ -149,15 +151,29 @@ export const Navbar: React.FC = () => {
               </div>
             </div>
 
-            {/* Stats Badges: Streak, Coins, Hearts */}
+            {/* Stats Badges: Active Buffs, Streak, Coins, Hearts */}
             <div className="flex items-center gap-2">
-              {/* Streak */}
+              {/* Active 2X XP Elixir Indicator */}
+              {doubleXpCount > 0 && (
+                <div
+                  title={`Double XP Elixir active (${doubleXpCount} quests left)`}
+                  className="flex items-center gap-1 bg-[#181534] px-2 py-1.5 pixel-border-sm text-[#06d6a0] border border-[#06d6a0] shadow-[0_0_10px_rgba(6,214,160,0.45)] animate-pulse"
+                >
+                  <Zap className="w-3.5 h-3.5 fill-[#ffd166] text-[#ffd166]" />
+                  <span className="font-pixel text-[10px] font-bold">2X ({doubleXpCount})</span>
+                </div>
+              )}
+
+              {/* Streak + Optional Shield */}
               <div 
-                title="7-Day Streak"
+                title={hasStreakShield ? `${streak}-Day Streak (Shield Protected)` : `${streak}-Day Streak`}
                 className="flex items-center gap-1 bg-[#181534] px-2.5 py-1.5 pixel-border-sm text-[#ff8906] border border-[#ff8906]/60 shadow-[0_0_8px_rgba(255,137,6,0.3)]"
               >
                 <Flame className="w-3.5 h-3.5 fill-[#ff8906]" />
                 <span className="font-pixel text-xs font-bold">{streak}</span>
+                {hasStreakShield && (
+                  <Shield className="w-3 h-3 text-[#06d6a0] fill-[#06d6a0]/30 ml-0.5" />
+                )}
               </div>
 
               {/* Coins */}

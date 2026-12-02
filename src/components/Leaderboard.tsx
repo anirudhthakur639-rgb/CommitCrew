@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import { Trophy, Medal, Crown } from "lucide-react";
+import { Trophy } from "lucide-react";
+import { useGame } from "@/context/GameContext";
 
 interface LeaderboardUser {
-  rank: number;
   name: string;
   avatar: string;
   xp: number;
@@ -13,13 +13,20 @@ interface LeaderboardUser {
 }
 
 export const Leaderboard: React.FC = () => {
-  const leaders: LeaderboardUser[] = [
-    { rank: 1, name: "PixelPaladin", avatar: "🤖", xp: 1840, badge: "Grandmaster" },
-    { rank: 2, name: "BhashaNinja", avatar: "🥷", xp: 1620, badge: "Indic Mage" },
-    { rank: 3, name: "ByteReaper", avatar: "👻", xp: 1490, badge: "Ghost Coder" },
-    { rank: 4, name: "You (Hacker)", avatar: "🧙‍♂️", xp: 920, badge: "Apprentice", isCurrentUser: true },
-    { rank: 5, name: "KernelKnight", avatar: "👾", xp: 810, badge: "DevOps Novice" },
+  const { totalXp, selectedAvatar, level } = useGame();
+
+  const rawUsers: LeaderboardUser[] = [
+    { name: "PixelPaladin", avatar: "🤖", xp: 1840, badge: "Grandmaster" },
+    { name: "BhashaNinja", avatar: "🥷", xp: 1320, badge: "Indic Mage" },
+    { name: "ByteReaper", avatar: "👻", xp: 960, badge: "Ghost Coder" },
+    { name: "You (Hacker)", avatar: selectedAvatar, xp: totalXp, badge: `LVL ${level} Code Mage`, isCurrentUser: true },
+    { name: "KernelKnight", avatar: "👾", xp: 340, badge: "DevOps Novice" },
   ];
+
+  // Dynamically sort standings by live XP descending
+  const sortedLeaders = [...rawUsers]
+    .sort((a, b) => b.xp - a.xp)
+    .map((user, index) => ({ ...user, rank: index + 1 }));
 
   return (
     <div className="bg-[#17152b] pixel-border p-4">
@@ -36,9 +43,9 @@ export const Leaderboard: React.FC = () => {
       </div>
 
       <div className="space-y-2">
-        {leaders.map((user) => (
+        {sortedLeaders.map((user) => (
           <div
-            key={user.rank}
+            key={user.name}
             className={`flex items-center justify-between p-2 pixel-border-sm transition-all ${
               user.isCurrentUser
                 ? "bg-[#2d2955] border-2 border-[#ffd166] shadow-[0_0_14px_rgba(255,209,102,0.5),2px_2px_0_#000]"
@@ -94,4 +101,3 @@ export const Leaderboard: React.FC = () => {
     </div>
   );
 };
-
