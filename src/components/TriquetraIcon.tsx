@@ -123,3 +123,4 @@ export const TriquetraIcon: React.FC<TriquetraIconProps> = ({
     </svg>
   );
 };
+
