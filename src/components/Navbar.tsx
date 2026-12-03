@@ -3,7 +3,7 @@
 import React from "react";
 import { useGame } from "@/context/GameContext";
 import { Volume2, VolumeX, Flame, Coins, Heart, Compass, Home, User, GitPullRequest, Terminal, Zap, Shield } from "lucide-react";
-import { TriquetraIcon } from "@/components/TriquetraIcon";
+import { CodeQuestLogo } from "@/components/CodeQuestLogo";
 
 export const Navbar: React.FC = () => {
   const {
@@ -32,25 +32,41 @@ export const Navbar: React.FC = () => {
           {/* Logo & Primary Tabs */}
           <div className="flex items-center justify-between w-full md:w-auto gap-4">
             
-            {/* CodeQuest Brand with Glowing Border */}
+            {/* Brand-New CodeQuest Logo Lockup with Unified Hover Glow */}
             <div 
               onClick={() => setActiveTab("home")}
-              className="flex items-center gap-2.5 cursor-pointer group select-none"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActiveTab("home");
+                }
+              }}
+              className="flex items-center gap-3 px-2 py-1 -ml-2 rounded-xl border border-transparent hover:border-[#06d6a0]/45 hover:bg-[#14122b]/75 hover:shadow-[0_0_24px_rgba(6,214,160,0.25)] transition-all duration-200 cursor-pointer group select-none"
             >
-              <div className="w-10 h-10 rounded-xl bg-[#090814] border-2 border-[#06d6a0] shadow-[0_0_12px_rgba(6,214,160,0.5),2px_2px_0_#000] flex items-center justify-center group-hover:scale-110 group-hover:border-[#ffd166] group-hover:shadow-[0_0_18px_rgba(255,209,102,0.6),2px_2px_0_#000] transition-all relative">
-                <TriquetraIcon className="w-7 h-7 animate-spin-reverse group-hover:animate-spin-reverse-fast transition-all select-none" />
+              <div className="w-11 h-11 rounded-lg bg-gradient-to-br from-[#121029] to-[#070612] border-2 border-[#06d6a0] shadow-[0_0_12px_rgba(6,214,160,0.45),2px_2px_0_#000] flex items-center justify-center group-hover:scale-105 group-hover:-translate-y-0.5 group-hover:border-[#ffd166] group-hover:shadow-[0_0_22px_rgba(6,214,160,0.75),0_0_36px_rgba(255,209,102,0.5),3px_3px_0_#000] transition-all duration-200 relative overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,214,160,0.16),transparent_70%)] group-hover:bg-[radial-gradient(circle_at_center,rgba(255,209,102,0.28),transparent_70%)] transition-all duration-200" />
+                <CodeQuestLogo className="w-9 h-9 relative z-10 transition-transform duration-200" />
               </div>
+
               <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-pixel text-sm sm:text-base text-white tracking-wider font-bold block drop-shadow-[0_0_10px_#06d6a0]">
-                    CodeQuest
+                <div className="flex items-center gap-2">
+                  <span className="font-pixel text-sm sm:text-base tracking-wider font-bold flex items-center drop-shadow-[2px_2px_0_#000]">
+                    <span className="text-white group-hover:drop-shadow-[0_0_10px_rgba(255,255,255,0.75)] transition-all duration-200">
+                      Code
+                    </span>
+                    <span className="text-[#06d6a0] group-hover:text-[#ffd166] drop-shadow-[0_0_8px_rgba(6,214,160,0.65)] group-hover:drop-shadow-[0_0_14px_rgba(255,209,102,0.9)] transition-all duration-200">
+                      Quest
+                    </span>
                   </span>
-                  <span className="text-[8px] font-pixel bg-[#06d6a0] text-black px-1.5 py-0.5 border border-black shadow-[1px_1px_0_#000]">
+                  <span className="text-[8px] font-pixel bg-[#06d6a0] group-hover:bg-[#ffd166] text-black px-1.5 py-0.5 border border-black shadow-[0_0_8px_rgba(6,214,160,0.45),1px_1px_0_#000] group-hover:shadow-[0_0_14px_rgba(255,209,102,0.8),2px_2px_0_#000] transition-all duration-200 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black/80 inline-block" />
                     TECH
                   </span>
                 </div>
-                <span className="text-[9px] text-[#06d6a0] uppercase tracking-widest font-mono font-bold block drop-shadow-[0_0_5px_rgba(6,214,160,0.5)]">
-                  Arcade Quest Engine
+                <span className="text-[9px] text-[#06d6a0] group-hover:text-[#00f5d4] uppercase tracking-[0.18em] font-mono font-bold block mt-0.5 drop-shadow-[0_0_5px_rgba(6,214,160,0.45)] group-hover:drop-shadow-[0_0_10px_rgba(0,245,212,0.85)] transition-all duration-200">
+                  ◆ Arcade Quest Engine
                 </span>
               </div>
             </div>
