@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useGame } from "@/context/GameContext";
-import { CheckSquare, Square, Zap, Check } from "lucide-react";
 
 export const DailyBounties: React.FC = () => {
   const { dailyQuests, completeDailyQuest } = useGame();
@@ -17,7 +16,7 @@ export const DailyBounties: React.FC = () => {
           </h3>
         </div>
         <span className="font-pixel text-[9px] text-[#06d6a0] bg-[#090814] px-1.5 py-0.5 border border-[#06d6a0]/60 shadow-[0_0_8px_rgba(6,214,160,0.4)]">
-          RESETS 10 AM
+          RESETS ON VISIT
         </span>
       </div>
 

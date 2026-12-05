@@ -94,7 +94,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       title: "Check-in at DevForge",
       description: "Scan your MLH QR badge and verify in the arena.",
       xpReward: 50,
-      completed: true,
+      completed: false,
       category: "daily",
     },
     {
@@ -173,7 +173,6 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (typeof data.hasStreakShield === "boolean") setHasStreakShield(data.hasStreakShield);
         if (data.activeTheme) setActiveTheme(data.activeTheme);
         if (data.selectedAvatar) setSelectedAvatar(data.selectedAvatar);
-        if (Array.isArray(data.dailyQuests)) setDailyQuests(data.dailyQuests);
         if (Array.isArray(data.badges)) setBadges(data.badges);
       }
     } catch {
@@ -194,14 +193,13 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         hasStreakShield,
         activeTheme,
         selectedAvatar,
-        dailyQuests,
         badges,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
     } catch {
       // ignore storage quota errors
     }
-  }, [totalXp, coins, streak, hearts, doubleXpCount, hasStreakShield, activeTheme, selectedAvatar, dailyQuests, badges]);
+  }, [totalXp, coins, streak, hearts, doubleXpCount, hasStreakShield, activeTheme, selectedAvatar, badges]);
 
   const setActiveTab = (tab: "home" | "journey" | "git-story" | "terminal-lab" | "profile") => {
     soundFx.playClick();
